@@ -108,8 +108,8 @@ if ~isempty(e) && isfield(e,'S')
     A(end+1) = struct('name', '\texttt{ERA5}', ...
                       'reads', 'the atmosphere at that hour', ...
                       'e', S.nrmse, 'eh', repmat(S.nrmse, 1, numel(HS)), ...
-                      'theta', NaN, 'secs', NaN, 'gpr3', mean(S.gpr), ...
-                      'fam', 'reference', 'nice3', mean(S.nicesig), 'gam3', mean(S.gamma));
+                      'theta', NaN, 'secs', NaN, 'gpr3', mean(S.gpr2), ...
+                      'fam', 'reference', 'nice3', mean(S.nicesig), 'gam3', mean(S.gamma2));
 end
 end
 
@@ -119,9 +119,9 @@ if isfield(r,'met') && ~isempty(r.met)
     eh = r.met.nrmse * (mu_of(r) / mu);   % archives normalised by the old sig
     % NICE, THE MEAN GAMMA AND THE PASS RATE AS THE MEAN OF THE SIX REPORTED LEAD
     % TIMES, computed the same way for every row (Cyril, 14 September 2026).
-    g  = mean_lead(r.met, 'gpr');
+    g  = mean_lead(r.met, 'gpr2');
     n3 = mean_lead(r.met, 'nicesig');
-    m3 = mean_lead(r.met, 'gamma');
+    m3 = mean_lead(r.met, 'gamma2');
 end
 % THE TIME AN ARM COST TO FIT SITS BESIDE WHAT IT COSTS TO STORE. The two are
 % not the same axis and the paper needs both: a route can be cheap to hold and
@@ -184,7 +184,7 @@ elseif startsWith(s, 'ridge')
 elseif startsWith(s, 'tanh')
     nm = '\armfield';  fam = 'dense';
 elseif startsWith(s, 'linear')
-    nm = '\armfield{} (linear)';  fam = 'dense';
+    nm = '\texttt{Ridge-field}';  fam = 'dense';
 elseif strcmp(s, 'persistence')
     nm = 'Pers';  reads = 'one cell';  fam = 'naive';
 elseif strcmp(s, 'cyclic')

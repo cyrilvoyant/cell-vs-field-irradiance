@@ -53,6 +53,7 @@ M = struct('h', HS, 'rmse', nan(1,nH), 'mae', nan(1,nH), 'mbe', nan(1,nH), ...
            'nrmse', nan(1,nH), 'nmae', nan(1,nH), 'nmbe', nan(1,nH), ...
            'nice1', nan(1,nH), 'nice2', nan(1,nH), 'nice3', nan(1,nH), ...
            'nicesig', nan(1,nH), 'gamma', nan(1,nH), 'gpr', nan(1,nH), ...
+           'gamma2', nan(1,nH), 'gpr2', nan(1,nH), ...
            'n_eval', zeros(1,nH), 'scale_name', 'oos_mean_ghi', ...
            'scale_value', mu);
 Lref = nan(3, nH);
@@ -94,6 +95,20 @@ for ih = 1:nH
     G = hms_gamma(Pv, Yv, struct('res', res, 'dt', dtm, 'mask', Kv));
     M.gamma(ih) = G.mean_local;
     M.gpr(ih)   = G.gpr;
+
+    % -- AND THE SAME INDEX WITH TWO PIXELS OF SPATIAL TOLERANCE,
+    % which is what the paper reports. At one pixel the nearest
+    % neighbour sits exactly on the boundary of the acceptance
+    % ellipse, so its term already equals one and no neighbour can
+    % rescue a cell: the pass rate then coincides with the
+    % pointwise |error| <= IDT rate. Two pixels leave a real
+    % spatial budget, about 7 km east to west and 14 km north to
+    % south on this grid. Both are computed in one pass so the
+    % submitted numbers and the published ones stay side by side.
+    G2 = hms_gamma(Pv, Yv, struct('res', res, 'dt', dtm, ...
+                                  'mask', Kv, 'dta_px', 2));
+    M.gamma2(ih) = G2.mean_local;
+    M.gpr2(ih)   = G2.gpr;
 end
 secs = toc(t0);
 end

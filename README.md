@@ -164,27 +164,27 @@ Python never computes a score. It returns predictions, and MATLAB scores them wi
 1. A cell is scored at a target hour only where its own solar elevation exceeds 5° (`hms_eval_mask`, `hms_solar`).
 2. Negative forecasts are set to 0 in every step. Every forecast is also set to 0 where the local sun is below the horizon. Those cells lie outside the elevation-above-5° score mask, so the physical forcing changes no reported score.
 3. Errors are pooled over every scored cell of every map (`hms_score`).
-4. `hms_metrics_h` computes, at 1, 2, 3, 6, 12 and 24 hours: nRMSE and nMAE divided by the mean above, nMBE, the NICE family against simple persistence, and the gamma index with its pass rate. The tables give NICE^Σ, the mean gamma and the gamma pass rate as the mean of these six lead times, the same way for every model.
+4. `hms_metrics_h` computes, at 1, 2, 3, 6, 12 and 24 hours: nRMSE and nMAE divided by the mean above, nMBE, the NICE family against simple persistence, and the gamma index with its pass rate, at two distances to agreement: one cell in `gamma` and `gpr`, two cells in `gamma2` and `gpr2`. The tables give NICE^Σ, the mean gamma and the gamma pass rate as the mean of these six lead times, the same way for every model, and they read the two-cell columns. One cell leaves no spatial budget: the nearest neighbour already saturates the distance term, so the pass rate reduces to the pointwise |error| ≤ 50 W/m² rate.
 
 ---
 
 ## Results of the paper
 
-From `paper_results\tables\ladder.tex` and `routes.tex`, nRMSE pooled over 1 to 24 hours and at two lead times. Parameters are the stored values, in thousands (k) or millions (M); GPR is the gamma pass rate, mean of the six lead times.
+From `paper_results\tables\ladder.tex` and `routes.tex`, nRMSE pooled over 1 to 24 hours and at two lead times. Parameters are the stored values, in thousands (k) or millions (M); GPR is the gamma pass rate at a distance to agreement of two cells, mean of the six lead times.
 
 | model | nRMSE | 1 h | 24 h | parameters | GPR |
 |---|---:|---:|---:|---:|---:|
-| ELM-pixel | **0.308** | 0.156 | 0.325 | 100.4k | 58.6 % |
-| LSTM-field | 0.326 | 0.182 | 0.343 | 5.5M | 54.2 % |
-| U-Net-field (8 channels) | 0.343 | 0.205 | 0.346 | 31.2k | 42.7 % |
+| ELM-pixel | **0.308** | 0.156 | 0.325 | 100.4k | 66.0 % |
+| LSTM-field | 0.326 | 0.182 | 0.343 | 5.5M | 60.9 % |
+| U-Net-field (8 channels) | 0.343 | 0.205 | 0.346 | 31.2k | 48.4 % |
 | AE-ELM-field (p = 392), best compression | 0.348 | 0.181 | | 39.4M | |
-| Ridge-pixel | 0.354 | 0.175 | 0.353 | 600 | 57.1 % |
-| ELM-field | 0.355 | 0.174 | 0.376 | 100.7M | 48.6 % |
-| BLEND | 0.376 | 0.226 | 0.396 | 576 | 50.6 % |
-| Pers-24h | 0.396 | 0.396 | 0.396 | 0 | 61.2 % |
-| Pers | 0.998 | 0.320 | 0.396 | 0 | 19.8 % |
+| Ridge-pixel | 0.354 | 0.175 | 0.353 | 600 | 65.0 % |
+| ELM-field | 0.355 | 0.174 | 0.376 | 100.7M | 58.3 % |
+| BLEND | 0.376 | 0.226 | 0.396 | 576 | 57.8 % |
+| Pers-24h | 0.396 | 0.396 | 0.396 | 0 | 68.6 % |
+| Pers | 0.998 | 0.320 | 0.396 | 0 | 24.4 % |
 
-The per-cell model stores a thousandth of the whole-field model and has the lowest error. No compression method reaches it.
+The per-cell model stores a thousandth of the whole-field model and has the lowest error. No compression method reaches it on forecast error. On the gamma columns the ordering differs: with a two-cell tolerance the Radon route at p = 196 has the lowest mean gamma and the highest pass rate of the table, because the criterion rewards the spatial smoothing that compression applies and the amplitude error penalizes.
 
 ---
 
@@ -228,7 +228,7 @@ The paper's protocol, the median of 50 random hidden layers, was run on the same
 powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -Mode light -Draws 50 -Only bench -Codes dct -Payload 196
 ```
 
-It ran in 3.7 hours without an error. Its tables match the paper's in every column except fit time, which depends on the machine: the pooled error, the six lead times, NICE^Σ, the mean gamma and the pass rate.
+It ran in 3.7 hours without an error. Its tables match the paper's in every column except fit time, which depends on the machine: the pooled error, the six lead times, NICE^Σ, the mean gamma and the pass rate. That check predates the change of distance to agreement, so its gamma columns are the one-cell ones; the nRMSE columns below are unaffected, every fit being identical.
 
 | model | full protocol | paper |
 |---|---:|---:|
