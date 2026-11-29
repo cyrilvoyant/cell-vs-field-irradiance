@@ -18,6 +18,8 @@
     }
   ],
   "license": "https://spdx.org/licenses/MIT",
+  "version": "0.2.0",
+  "dateModified": "2026-11-29",
   "programmingLanguage": [
     "MATLAB",
     "Python"
