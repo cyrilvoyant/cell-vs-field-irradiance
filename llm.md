@@ -55,6 +55,6 @@ On 23 October 2026, reconstruction succeeded (42 collected model configurations)
 
 ## Attribution and status
 
-Manuscript authors: Cyril Voyant, Andreas Kazantzidis and Jan Kleissl. Status: manuscript in preparation. Software concept DOI: https://doi.org/10.5281/zenodo.23562557 ; archived v0.1.0: https://doi.org/10.5281/zenodo.23562558 . These are software identifiers, not a journal-article DOI. Cite the actual software commit used. Later documentation is not automatically included in the existing archive.
+Manuscript authors: Cyril Voyant, Andreas Kazantzidis and Jan Kleissl. Status: manuscript in preparation. Software concept DOI: https://doi.org/10.5281/zenodo.23562557 ; archived v0.2.0: https://doi.org/10.5281/zenodo.24649807 , which is the two-cell tolerance the tables publish, and v0.1.0: https://doi.org/10.5281/zenodo.23562558 , which is the one-cell tolerance of the submitted version. These are software identifiers, not a journal-article DOI. Cite the actual software commit used. Later documentation is not automatically included in the existing archive.
 
 `websemantic.json` and `ontology/` document discovery and scientific interpretation. They do not deploy an adapter, grant data rights or certify every model. No original study file is modified by this documentation.

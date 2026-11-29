@@ -10,6 +10,9 @@ identifiers:
     value: "10.5281/zenodo.23562557"
     description: "Concept DOI (all versions, Zenodo)"
   - type: doi
+    value: "10.5281/zenodo.24649807"
+    description: "Version DOI of v0.2.0 (Zenodo), gamma index at a distance to agreement of two cells"
+  - type: doi
     value: "10.5281/zenodo.23562558"
     description: "Version DOI of v0.1.0 (Zenodo), gamma index at a distance to agreement of one cell"
 authors:
